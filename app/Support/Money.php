@@ -18,7 +18,7 @@ final class Money
     /** Convert a decimal USD string such as "0.046125000" to nanodollars. */
     public static function nanoFromUsd(string $usd): int
     {
-        if (! preg_match('/^-?\d+(\.\d{1,9})?$/', $usd)) {
+        if (! is_numeric($usd) || ! preg_match('/^-?\d+(\.\d{1,9})?$/', $usd)) {
             throw new InvalidArgumentException("Not a USD amount with at most nine decimals: {$usd}");
         }
 
@@ -44,6 +44,16 @@ final class Money
         $nano = abs($nano);
 
         return sprintf('%s%d.%09d', $sign, intdiv($nano, self::NANO_PER_USD), $nano % self::NANO_PER_USD);
+    }
+
+    /** Rounded for people to read, e.g. "$0.3819". Ledgers and reports keep the exact value. */
+    public static function display(int $nano, int $decimals = 4): string
+    {
+        $unit = 10 ** (9 - $decimals);
+        $rounded = intdiv(abs($nano) + intdiv($unit, 2), $unit);
+        $sign = $nano < 0 ? '-' : '';
+
+        return sprintf('%s$%d.%0'.$decimals.'d', $sign, intdiv($rounded, 10 ** $decimals), $rounded % 10 ** $decimals);
     }
 
     /** Apply a percentage markup, rounding half up on the last nanodollar. */

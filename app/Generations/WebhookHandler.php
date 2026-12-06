@@ -55,7 +55,10 @@ class WebhookHandler
     /** @param  array<string, mixed>  $object */
     private function findGeneration(array $object): ?Generation
     {
-        return Generation::query()->where('pixelforge_id', $object['id'] ?? null)->first()
-            ?? Generation::query()->find($object['metadata']['generation_id'] ?? null);
+        $pixelforgeId = $object['id'] ?? null;
+        $ourId = $object['metadata']['generation_id'] ?? null;
+
+        return (is_string($pixelforgeId) ? Generation::query()->where('pixelforge_id', $pixelforgeId)->first() : null)
+            ?? (is_string($ourId) ? Generation::query()->whereKey($ourId)->first() : null);
     }
 }

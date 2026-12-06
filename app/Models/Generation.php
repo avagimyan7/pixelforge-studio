@@ -3,13 +3,13 @@
 namespace App\Models;
 
 use App\Enums\GenerationStatus;
+use Carbon\CarbonInterface;
 use Database\Factories\GenerationFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 
 /**
  * One image a user asked for. Money columns are integer nanodollars.
@@ -29,14 +29,14 @@ use Illuminate\Support\Carbon;
  * @property array<string, string> $rates
  * @property array<string, int>|null $usage
  * @property string|null $image_url
- * @property Carbon|null $image_url_expires_at
+ * @property CarbonInterface|null $image_url_expires_at
  * @property string|null $error_code
  * @property string|null $error_message
  * @property string|null $notice
- * @property Carbon|null $started_at
- * @property Carbon|null $completed_at
- * @property Carbon $created_at
- * @property Carbon $updated_at
+ * @property CarbonInterface|null $started_at
+ * @property CarbonInterface|null $completed_at
+ * @property CarbonInterface $created_at
+ * @property CarbonInterface $updated_at
  */
 class Generation extends Model
 {
@@ -84,7 +84,11 @@ class Generation extends Model
         return $this->status->isFinal() && $this->pixelforge_id !== null;
     }
 
-    /** The body of POST /v1/generations. Always built from the stored row, so a retry sends the same parameters. */
+    /**
+     * The body of POST /v1/generations. Always built from the stored row, so a retry sends the same parameters.
+     *
+     * @return array<string, mixed>
+     */
     public function toPixelforgeRequest(): array
     {
         return array_filter([
