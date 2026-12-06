@@ -5,6 +5,7 @@ services:
     name: pixelforge-studio
     runtime: docker
     plan: free
+    region: ohio # same AWS region as the Neon database
     healthCheckPath: /up
     envVars:
       - key: APP_NAME
