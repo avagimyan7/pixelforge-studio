@@ -2,7 +2,10 @@
 # See docker/start.sh. Built for Render's free plan, which offers a single web service.
 
 FROM dunglas/frankenphp:1-php8.4-bookworm AS base
-RUN install-php-extensions bcmath intl opcache pcntl pdo_pgsql zip
+RUN install-php-extensions bcmath intl opcache pcntl pdo_pgsql zip \
+    # The binary may bind ports below 1024 via a file capability, which Render's runtime refuses to exec.
+    # We listen on 8080, so drop it.
+    && setcap -r /usr/local/bin/frankenphp
 WORKDIR /app
 
 FROM base AS build
