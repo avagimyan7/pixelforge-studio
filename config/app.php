@@ -54,6 +54,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // Comma-separated emails allowed to open the admin report. Empty means every signed-in user.
+    'admin_emails' => env('ADMIN_EMAILS', ''),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

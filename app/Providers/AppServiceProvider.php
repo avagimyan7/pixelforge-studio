@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Pixelforge\PixelforgeClient;
 use App\Pixelforge\WebhookSignature;
 use Carbon\CarbonImmutable;
+use Illuminate\Foundation\DevCommands;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -36,6 +37,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+
+        // `composer run dev` also runs the scheduler, which polls generations whose webhooks went missing.
+        DevCommands::artisan('schedule:work', 'scheduler');
 
         // With ADMIN_EMAILS empty (the demo deployment) every signed-in user may see the report.
         Gate::define('view-admin-report', function (User $user): bool {

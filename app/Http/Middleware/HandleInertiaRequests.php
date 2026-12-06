@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Generations\Credits;
+use App\Http\Presenters\GenerationPresenter;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -40,6 +42,12 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'auth' => [
                 'user' => $request->user(),
+            ],
+            'credits' => fn () => $request->user()
+                ? GenerationPresenter::money(app(Credits::class)->balance($request->user()))
+                : null,
+            'can' => fn () => [
+                'viewAdminReport' => (bool) $request->user()?->can('view-admin-report'),
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
