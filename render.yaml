@@ -1,0 +1,25 @@
+# Render Blueprint: one free web service. The database is a free Neon Postgres (Render's free Postgres expires
+# after 30 days). Values marked "sync: false" are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: pixelforge-studio
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: Pixelforge Studio
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_URL
+        sync: false
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        sync: false
+      - key: PIXELFORGE_API_KEY
+        sync: false
+      - key: PIXELFORGE_WEBHOOK_SECRET
+        sync: false
+      - key: ADMIN_EMAILS
+        value: ""
