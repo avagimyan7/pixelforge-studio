@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { ImagePlus } from '@lucide/vue';
+import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import { Button } from '@/components/ui/button';
 import { login, register } from '@/routes';
 import { create } from '@/routes/generations';
@@ -14,9 +14,9 @@ import { create } from '@/routes/generations';
     >
         <div class="max-w-xl space-y-4 text-center">
             <div
-                class="mx-auto flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground"
+                class="mx-auto flex size-12 items-center justify-center rounded-xl bg-indigo-700 text-white"
             >
-                <ImagePlus class="size-6" />
+                <AppLogoIcon class="size-7" />
             </div>
             <h1 class="text-3xl font-semibold tracking-tight">
                 Images from a prompt, priced to the last fraction of a cent

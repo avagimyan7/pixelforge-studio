@@ -23,7 +23,7 @@ composer run dev          # server, queue worker, scheduler, logs and Vite
 Set these in `.env` (see `.env.example`):
 
 | Variable                    | What it is                                                             |
-|-----------------------------|------------------------------------------------------------------------|
+| --------------------------- | ---------------------------------------------------------------------- |
 | `PIXELFORGE_API_KEY`        | A Pixelforge API key. Use one key per environment.                     |
 | `PIXELFORGE_WEBHOOK_SECRET` | That key's signing secret (`whsec_…`).                                 |
 | `ADMIN_EMAILS`              | Who may open `/admin/report`. Empty means every signed-in user (demo). |
@@ -72,15 +72,15 @@ History page ◄── polls every 2s while anything runs ◄── GenerationSy
 Everything Pixelforge tells us about a generation (the answer to our POST, a webhook, or a poll) goes through one class,
 `App\Generations\GenerationSync`. That is the only place a status, a cost or a charge is written.
 
-| Where                              | What                                                                                   |
-|------------------------------------|----------------------------------------------------------------------------------------|
-| `app/Support/Money.php`            | Integer nanodollars, conversion to and from Pixelforge's decimal strings.              |
-| `app/Pricing/CostCalculator.php`   | Estimates before a generation, exact cost after it, the 25% markup.                    |
+| Where                                | What                                                                                 |
+| ------------------------------------ | ------------------------------------------------------------------------------------ |
+| `app/Support/Money.php`              | Integer nanodollars, conversion to and from Pixelforge's decimal strings.            |
+| `app/Pricing/CostCalculator.php`     | Estimates before a generation, exact cost after it, the 25% markup.                  |
 | `app/Generations/GenerationSync.php` | The state machine: forward-only status, cost recorded and charged once.              |
 | `app/Generations/WebhookHandler.php` | Deduplicates events by id and applies them in one transaction.                       |
-| `app/Jobs/SubmitGeneration.php`    | Sends the request with an Idempotency-Key, waits out limits and overloads.             |
-| `app/Generations/Credits.php`      | The credit ledger and the "can they afford it" check.                                  |
-| `app/Generations/AdminReport.php`  | Charged, provider cost and profit per day and user, checked against `GET /v1/usage`.   |
+| `app/Jobs/SubmitGeneration.php`      | Sends the request with an Idempotency-Key, waits out limits and overloads.           |
+| `app/Generations/Credits.php`        | The credit ledger and the "can they afford it" check.                                |
+| `app/Generations/AdminReport.php`    | Charged, provider cost and profit per day and user, checked against `GET /v1/usage`. |
 
 ## Decisions
 
